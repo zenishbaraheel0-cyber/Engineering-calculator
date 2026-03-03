@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f8ff;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 500px;
+      background-color: #fff;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      text-align: center;
+      color: #007acc;
+    }
+    .calc-section {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #007acc;
+      border-radius: 8px;
+    }
+    input {
+      width: 45%;
+      padding: 8px;
+      margin: 5px 2%;
+      border-radius: 5px;
+      border: 1px solid #007acc;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007acc;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    button:hover {
+      background-color: #005f99;
+    }
+    p {
+      font-weight: bold;
+      margin-top: 10px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Engineering Calculator</h1>
+
+    <div class="calc-section">
+      <h2>Area of Rectangle</h2>
+      <input type="number" id="rectLength" placeholder="Length">
+      <input type="number" id="rectWidth" placeholder="Width">
+      <button onclick="calculateRectangle()">Calculate Area</button>
+      <p id="rectResult"></p>
+    </div>
+
+    <div class="calc-section">
+      <h2>Volume of Cuboid</h2>
+      <input type="number" id="cuboidLength" placeholder="Length">
+      <input type="number" id="cuboidWidth" placeholder="Width">
+      <input type="number" id="cuboidHeight" placeholder="Height">
+      <button onclick="calculateCuboid()">Calculate Volume</button>
+      <p id="cuboidResult"></p>
+    </div>
+
+    <div class="calc-section">
+      <h2>Force (F = m × a)</h2>
+      <input type="number" id="mass" placeholder="Mass (kg)">
+      <input type="number" id="acceleration" placeholder="Acceleration (m/s²)">
+      <button onclick="calculateForce()">Calculate Force</button>
+      <p id="forceResult"></p>
+    </div>
+
+  </div>
+
+  <script>
+    function calculateRectangle() {
+      const length = Number(document.getElementById('rectLength').value);
+      const width = Number(document.getElementById('rectWidth').value);
+      const area = length * width;
+      document.getElementById('rectResult').innerText = 'Area: ' + area + ' m²';
+    }
+
+    function calculateCuboid() {
+      const length = Number(document.getElementById('cuboidLength').value);
+      const width = Number(document.getElementById('cuboidWidth').value);
+      const height = Number(document.getElementById('cuboidHeight').value);
+      const volume = length * width * height;
+      document.getElementById('cuboidResult').innerText = 'Volume: ' + volume + ' m³';
+    }
+
+    function calculateForce() {
+      const mass = Number(document.getElementById('mass').value);
+      const acceleration = Number(document.getElementById('acceleration').value);
+      const force = mass * acceleration;
+      document.getElementById('forceResult').innerText = 'Force: ' + force + ' N';
+    }
+  </script>
+</body>
+</html>
